@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#36c7d9" />
+<title>雲頂賭徒團｜4天3夜</title>
+<style>
+  :root{
+    --sulley:#48cddd;
+    --sulley-deep:#1ba8c2;
+    --purple:#7d4bc9;
+    --purple-2:#a56de2;
+    --navy:#152643;
+    --cream:#fffaf0;
+    --card:#ffffffee;
+    --muted:#64748b;
+    --line:#d9eef2;
+    --green:#39b77a;
+    --orange:#f5a84b;
+    --pink:#e76fa3;
+    --shadow:0 14px 35px rgba(20,49,76,.14);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    color:var(--navy);
+    background:
+      radial-gradient(circle at 8% 7%, rgba(125,75,201,.16) 0 7%, transparent 7.3%),
+      radial-gradient(circle at 87% 13%, rgba(125,75,201,.14) 0 6%, transparent 6.3%),
+      linear-gradient(180deg,#eafcff 0,#f8fcfd 32%,#fffaf5 100%);
+    min-height:100vh;
+  }
+  a{color:inherit}
+  .app{max-width:780px;margin:0 auto;padding-bottom:110px}
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:34px 20px 24px;
+    min-height:260px;
+    color:white;
+    background:
+      radial-gradient(ellipse at 12% 38%, #8b5ad1 0 10%, transparent 10.5%),
+      radial-gradient(ellipse at 83% 30%, #8b5ad1 0 9%, transparent 9.5%),
+      radial-gradient(ellipse at 68% 75%, #8b5ad1 0 7%, transparent 7.5%),
+      linear-gradient(135deg,#55d6e2 0%,#29bed3 58%,#17a6bf 100%);
+    border-radius:0 0 34px 34px;
+    box-shadow:var(--shadow);
+  }
+  .hero:before,.hero:after{
+    content:"";
+    position:absolute;
+    top:-24px;width:74px;height:74px;
+    background:#f0e2bc;
+    border:5px solid #fff6dc;
+    transform:rotate(45deg);
+    opacity:.95;
+  }
+  .hero:before{left:18px;border-radius:65% 16% 65% 16%}
+  .hero:after{right:18px;border-radius:16% 65% 16% 65%}
+  .fur{
+    position:absolute;inset:auto 0 0 0;height:28px;opacity:.32;
+    background:
+      radial-gradient(circle at 10px -1px,#fff 0 12px,transparent 13px) 0 0/26px 24px repeat-x;
+  }
+  .kicker{font-size:13px;font-weight:800;letter-spacing:.14em;opacity:.92}
+  h1{font-size:34px;line-height:1.06;margin:10px 0 9px;letter-spacing:-.04em}
+  .sub{font-size:15px;line-height:1.6;opacity:.96;max-width:520px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+  .stat{background:#ffffff26;border:1px solid #ffffff40;padding:10px 9px;border-radius:16px;backdrop-filter:blur(8px)}
+  .stat b{display:block;font-size:18px}
+  .stat span{font-size:11px;opacity:.9}
+
+  .monster{
+    position:absolute;right:18px;bottom:20px;width:86px;height:86px;border-radius:46% 54% 48% 52%;
+    background:linear-gradient(145deg,#5de2e8,#28b8ce);
+    box-shadow:inset 0 -8px 0 rgba(0,0,0,.06),0 8px 20px rgba(25,82,105,.18);
+    opacity:.97;
+  }
+  .monster .spot{position:absolute;background:#8655cb;border-radius:50%}
+  .monster .s1{width:22px;height:17px;left:11px;top:16px;transform:rotate(24deg)}
+  .monster .s2{width:17px;height:24px;right:11px;bottom:13px;transform:rotate(-15deg)}
+  .monster .eye{position:absolute;width:25px;height:25px;background:white;border-radius:50%;left:30px;top:26px;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  .monster .eye:after{content:"";position:absolute;width:10px;height:10px;background:#24495c;border-radius:50%;left:8px;top:8px}
+  .monster .mouth{position:absolute;left:30px;bottom:18px;width:29px;height:12px;border-bottom:4px solid #15536b;border-radius:50%}
+  .monster .horn{position:absolute;top:-10px;width:18px;height:22px;background:#f3e1b6;border-radius:90% 15% 90% 15%;z-index:-1}
+  .monster .h1{left:7px;transform:rotate(-23deg)}
+  .monster .h2{right:7px;transform:scaleX(-1) rotate(-23deg)}
+
+  main{padding:18px 14px}
+  .section{margin-top:22px}
+  .section-title{display:flex;align-items:end;justify-content:space-between;margin:0 4px 10px}
+  .section-title h2{font-size:20px;margin:0}
+  .section-title small{color:var(--muted);font-size:12px}
+  .tabs{
+    position:sticky;top:8px;z-index:20;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+    padding:7px;background:#ffffffd8;border:1px solid #e4f2f5;
+    border-radius:18px;box-shadow:0 8px 25px rgba(19,51,72,.09);
+    backdrop-filter:blur(14px);
+  }
+  .tab{
+    border:0;border-radius:13px;padding:10px 4px;
+    background:transparent;color:#567083;font-weight:800;font-size:12px;
+    cursor:pointer;text-decoration:none;text-align:center;display:block;
+  }
+  .day{display:none;animation:fade .22s ease;scroll-margin-top:78px}
+  #d1{display:block}
+  #d1:target,#d2:target,#d3:target,#d4:target{display:block}
+  body:has(#d2:target) #d1, body:has(#d3:target) #d1, body:has(#d4:target) #d1{display:none}
+  body:not(:has(.day:target)) .tab[href="#d1"],
+  body:has(#d1:target) .tab[href="#d1"],
+  body:has(#d2:target) .tab[href="#d2"],
+  body:has(#d3:target) .tab[href="#d3"],
+  body:has(#d4:target) .tab[href="#d4"]{background:linear-gradient(135deg,var(--sulley),#a6eff4);color:#123e51}
+  @keyframes fade{from{opacity:.45;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+  .day-head{
+    margin:15px 2px 12px;padding:16px;border-radius:20px;
+    background:linear-gradient(135deg,#173d57,#244f6d);
+    color:white;position:relative;overflow:hidden;
+  }
+  .day-head:after{
+    content:"";position:absolute;width:110px;height:110px;border-radius:50%;
+    right:-34px;top:-44px;background:#8455ca77;
+  }
+  .day-head h3{font-size:22px;margin:0 0 4px}
+  .day-head p{margin:0;font-size:13px;opacity:.85}
+
+  .timeline{position:relative;margin-left:10px;padding-left:24px}
+  .timeline:before{
+    content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;
+    border-radius:3px;background:linear-gradient(var(--sulley),#cdeef2);
+  }
+  .item{
+    position:relative;background:var(--card);border:1px solid #e5f1f4;border-radius:19px;
+    padding:14px 14px 13px;margin:0 0 11px;box-shadow:0 7px 20px rgba(20,63,85,.07)
+  }
+  .item:before{
+    content:"";position:absolute;left:-23px;top:19px;width:13px;height:13px;border-radius:50%;
+    background:var(--purple);border:3px solid #ecfbfd;box-shadow:0 0 0 2px var(--sulley);
+  }
+  .item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .time{
+    flex:0 0 auto;font-weight:900;font-size:13px;color:#116b7d;
+    background:#def8fb;padding:6px 8px;border-radius:10px;
+  }
+  .place{font-size:16px;font-weight:900;line-height:1.35;flex:1}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+  .chip{font-size:11px;border-radius:999px;padding:5px 8px;background:#f0f5f7;color:#527080;font-weight:700}
+  .chip.food{background:#fff0d7;color:#91570d}
+  .chip.shop{background:#f0e8ff;color:#6841a8}
+  .chip.relax{background:#e7f8ed;color:#23744b}
+  .note{font-size:13px;color:#536c78;line-height:1.65;margin-top:9px}
+  .maps{display:inline-flex;align-items:center;gap:5px;margin-top:10px;text-decoration:none;font-size:12px;font-weight:800;color:#126f81}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:10px}
+  .food-card,.info-card{
+    background:white;border:1px solid #e5f1f4;border-radius:19px;padding:15px;box-shadow:0 6px 20px rgba(20,63,85,.06)
+  }
+  .food-card h3,.info-card h3{font-size:16px;margin:0 0 8px}
+  .food-card p,.info-card p{font-size:13px;color:#5f7480;line-height:1.6;margin:4px 0}
+  .food-line{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:12px}
+  .food-line b{color:#7a46bd}
+  .source{font-size:11px;color:#71909e;text-decoration:none}
+
+  .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .overview{
+    border-radius:18px;padding:14px;color:white;min-height:105px;
+    background:linear-gradient(145deg,#7a4ac3,#9c70df);box-shadow:var(--shadow)
+  }
+  .overview:nth-child(2){background:linear-gradient(145deg,#1aa7c1,#4bd3df)}
+  .overview:nth-child(3){background:linear-gradient(145deg,#ef9c3d,#ffc56d);color:#5f3a08}
+  .overview:nth-child(4){background:linear-gradient(145deg,#2da66c,#67d59a)}
+  .overview b{display:block;font-size:14px;margin-bottom:7px}
+  .overview span{font-size:12px;line-height:1.45;opacity:.95}
+
+  details{
+    background:#fff;border:1px solid #e6f0f2;border-radius:18px;padding:0 14px;margin-bottom:10px;
+    box-shadow:0 5px 18px rgba(20,63,85,.05)
+  }
+  summary{cursor:pointer;font-weight:900;padding:15px 2px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  details[open] summary{border-bottom:1px dashed #dbeaec}
+  .detail-body{padding:11px 2px 15px;font-size:13px;color:#5a707c;line-height:1.65}
+
+  .check-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #e5edef}
+  .check-row:last-child{border-bottom:0}
+  .check-row input{width:20px;height:20px;accent-color:var(--purple)}
+  .check-row label{font-size:13px;font-weight:700}
+  .team{display:flex;flex-wrap:wrap;gap:7px}
+  .person{background:#e8fbfd;border:1px solid #c4eef2;color:#216476;padding:7px 9px;border-radius:999px;font-size:12px;font-weight:800}
+
+  .bottom-nav{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:30;
+    width:min(92%,680px);display:grid;grid-template-columns:repeat(4,1fr);gap:5px;
+    padding:8px;border-radius:20px;background:#14354eee;color:white;backdrop-filter:blur(14px);
+    box-shadow:0 12px 30px rgba(13,38,56,.24)
+  }
+  .bottom-nav a{text-decoration:none;text-align:center;font-size:11px;font-weight:800;padding:7px 2px;border-radius:12px}
+  .bottom-nav a span{display:block;font-size:18px;margin-bottom:2px}
+  footer{text-align:center;color:#77919d;font-size:11px;padding:24px 15px 10px}
+
+  .edit-toolbar{
+    position:sticky;top:78px;z-index:24;display:flex;gap:7px;flex-wrap:wrap;
+    margin:10px 0 14px;padding:9px;background:#fffaf0ee;border:1px solid #f2dfb6;
+    border-radius:16px;box-shadow:0 8px 22px rgba(20,63,85,.08);backdrop-filter:blur(12px)
+  }
+  .edit-btn{border:0;border-radius:11px;padding:9px 11px;font-weight:900;font-size:12px;cursor:pointer;background:#e8f8fb;color:#175f70}
+  .edit-btn.primary{background:linear-gradient(135deg,var(--purple),var(--purple-2));color:white}
+  .edit-btn.danger{background:#fff0f0;color:#a13a3a}
+  .edit-hint{display:none;width:100%;font-size:11px;color:#7b6850;line-height:1.45;padding:2px 3px 0}
+  body.editing .edit-hint{display:block}
+  body.editing .time,body.editing .place,body.editing .note,body.editing .chip{outline:2px dashed #a56de277;outline-offset:2px}
+  body.editing [contenteditable="true"]{cursor:text}
+  .item.new-item{border:2px dashed #a56de2;background:#fffaff}
+
+  @media (min-width:640px){
+    .hero{padding-left:32px;padding-right:32px}
+    main{padding-left:22px;padding-right:22px}
+    .cards{grid-template-columns:1fr 1fr}
+    .monster{width:104px;height:104px;right:34px}
+  }
+
+  .sync-status{display:flex;align-items:center;gap:7px;margin:8px 2px 10px;padding:9px 11px;border-radius:13px;background:#eef8fa;color:#386070;font-size:12px;font-weight:800}
+  .sync-dot{width:9px;height:9px;border-radius:50%;background:#f5a84b;flex:0 0 auto}
+  .sync-status.online .sync-dot{background:#39b77a}
+  .sync-status.error .sync-dot{background:#e76f7a}
+  .cloud-note{font-size:11px;color:#6b7f89;margin-left:auto}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hero" id="top">
+    <div class="kicker">MONSTER TRIP · KUALA LUMPUR</div>
+    <h1>雲頂賭徒團<br>4 天 3 夜</h1>
+    <div class="sub">2026/08/28（五）－ 08/31（一）｜吉隆坡 × 雲頂高原<br>主打：吃好、買好、不要趕到翻臉。</div>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>旅伴</span></div>
+      <div class="stat"><b>4D3N</b><span>旅行長度</span></div>
+      <div class="stat"><b>8/31</b><span>國慶日返台</span></div>
+    </div>
+    <div class="monster" aria-hidden="true">
+      <i class="horn h1"></i><i class="horn h2"></i>
+      <i class="spot s1"></i><i class="spot s2"></i><i class="eye"></i><i class="mouth"></i>
+    </div>
+    <div class="fur"></div>
+  </header>
+
+  <main>
+    <section class="section" id="itinerary">
+      <div class="section-title"><h2>🗓 每日行程</h2><small>點日期切換</small></div>
+      <div class="sync-status" id="syncStatus"><span class="sync-dot"></span><span id="syncText">尚未連接雲端</span><span class="cloud-note">多人同步</span></div>
+      <nav class="tabs" aria-label="每日行程">
+        <a class="tab" href="#d1">8/28<br>KLCC</a>
+        <a class="tab" href="#d2">8/29<br>雲頂</a>
+        <a class="tab" href="#d3">8/30<br>吃＋逛</a>
+        <a class="tab" href="#d4">8/31<br>回家</a>
+      </nav>
+
+      <div class="edit-toolbar" aria-label="行程編輯工具">
+        <button class="edit-btn primary" id="toggleEdit" type="button">✏️ 編輯行程</button>
+        <button class="edit-btn" id="addItem" type="button">＋ 新增行程</button>
+        <button class="edit-btn" id="saveTrip" type="button">☁️ 立即同步</button>
+        <button class="edit-btn danger" id="resetTrip" type="button">↩️ 還原原版</button>
+        <div class="edit-hint">編輯模式開啟後，可直接點「時間／地點／標籤／備註」修改。修改只會儲存在這台手機的瀏覽器。</div>
+      </div>
+
+      <div class="day" id="d1">
+        <div class="day-head"><h3>DAY 1｜KLCC 初見面</h3><p>抵達日不要塞太滿，夜景與帝王蟹當主角。</p></div>
+        <div class="timeline">
+          <article class="item"><div class="item-top"><div class="time">04:00</div><div class="place">桃園國際機場</div></div><div class="meta"><span class="chip">機場接送</span><span class="chip">NTD 500</span></div><div class="note">王董家集合，預留報到與安檢時間。</div></article>
+          <article class="item"><div class="item-top"><div class="time">07:25 → 12:10</div><div class="place">桃園 → KLIA T1</div></div><div class="meta"><span class="chip">長榮航空</span></div><div class="note">過關＋領行李抓 40–50 分鐘。</div></article>
+          <article class="item"><div class="item-top"><div class="time">13:00 → 14:15</div><div class="place">Platinum Whitfield KLCC</div></div><div class="meta"><span class="chip">Grab XL</span><span class="chip">RM 75–95 / 車</span></div><div class="note">4 人＋行李建議直接 Grab XL，抵達後先報到／寄放行李。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=The+Platinum+Kuala+Lumpur+1020+Jalan+Sultan+Ismail">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">15:00 → 17:45</div><div class="place">Suria KLCC</div></div><div class="meta"><span class="chip shop">購物</span><span class="chip food">Oriental Kopi</span></div><div class="note">逛街＋下午茶。推薦蛋撻、咖椰牛油吐司、南洋咖啡；不要吃太飽，晚餐還有帝王蟹。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Suria+KLCC">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">17:45 → 18:25</div><div class="place">KLCC Park</div></div><div class="meta"><span class="chip relax">拍照散步</span><span class="chip">免費</span></div><div class="note">拍雙子塔經典角度，傍晚光線比較柔和，也順便消化下午茶。</div></article>
+          <article class="item"><div class="item-top"><div class="time">18:30 → 19:20</div><div class="place">Saloma Link</div></div><div class="meta"><span class="chip relax">夕陽＋LED 夜景</span><span class="chip">免費</span></div><div class="note">把原本晚餐後的 Saloma Link 提前，傍晚一路待到亮燈，拍完再回 KLCC／Avenue K，動線比較順。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Saloma+Link+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">19:25 → 19:50</div><div class="place">Avenue K｜晚餐前自由逛</div></div><div class="meta"><span class="chip shop">補貨／吹冷氣</span><span class="chip relax">緩衝時間</span></div><div class="note">回到 Avenue K 後留約 25 分鐘上洗手間、逛一下或休息，不把晚餐前排得太趕。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Avenue+K+Shopping+Mall+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">20:00 → 21:45</div><div class="place">Kani Kawa｜Avenue K</div></div><div class="meta"><span class="chip food">帝王蟹大餐</span><span class="chip">RM 328 / 人</span></div><div class="note">晚餐改為 20:00。Kani Kawa 位於 Avenue K，建議先確認訂位時間。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kani+Kawa+Avenue+K+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">21:50 → 22:05</div><div class="place">回飯店</div></div><div class="meta"><span class="chip relax">步行／Grab</span></div><div class="note">吃完直接回飯店；有體力可上 51F DEEPBLUE 喝一杯，沒體力就直接休息。</div></article>
+        </div>
+      </div>
+
+      <div class="day" id="d2">
+        <div class="day-head"><h3>DAY 2｜雲頂玩到腿軟</h3><p>這天已經很滿，不再硬塞其他景點。</p></div>
+        <div class="timeline">
+          <article class="item"><div class="item-top"><div class="time">07:45 → 08:45</div><div class="place">鎰記茶餐館</div></div><div class="meta"><span class="chip food">早餐</span><span class="chip relax">步行</span></div><div class="note">吃完直接準備上山。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yut+Kee+Restaurant+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">09:00 → 10:10</div><div class="place">Awana SkyCentral</div></div><div class="meta"><span class="chip">包車 / Grab</span></div><div class="note">週六建議早點出發，避免上山車流。</div></article>
+          <article class="item"><div class="item-top"><div class="time">10:10 → 10:25</div><div class="place">Awana SkyWay</div></div><div class="meta"><span class="chip">纜車</span><span class="chip">RM 19 / 人</span></div><div class="note">玻璃底車廂 RM39；可視時間中停清水岩廟。</div></article>
+          <article class="item"><div class="item-top"><div class="time">10:25 → 18:00</div><div class="place">Genting SkyWorlds</div></div><div class="meta"><span class="chip">主行程</span><span class="chip food">園內午餐</span></div><div class="note">省時間：Jom Makan（椰漿飯、叻沙、沙嗲）。想吃好：Burger & Lobster（Chilli Lobster / Lobster Roll）。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Genting+SkyWorlds">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">18:00 → 19:45</div><div class="place">下山回吉隆坡</div></div><div class="meta"><span class="chip">纜車＋包車</span></div><div class="note">18:00 是關園，不是已經在市區。出園、排纜車、下山都要算進去。</div></article>
+          <article class="item"><div class="item-top"><div class="time">19:45 → 21:45</div><div class="place">阿羅街 Jalan Alor</div></div><div class="meta"><span class="chip food">夜市晚餐</span><span class="chip">RM 30–60 / 人</span></div><div class="note">推薦黃亞華烤雞翅、沙嗲、炒粿條、椰子冰淇淋。19:00 後氣氛最好。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jalan+Alor+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">22:00</div><div class="place">回飯店</div></div><div class="meta"><span class="chip relax">休息</span></div></article>
+        </div>
+      </div>
+
+      <div class="day" id="d3">
+        <div class="day-head"><h3>DAY 3｜老城吃爆＋購物</h3><p>上午老城區，下午 Bukit Bintang；這天不是空，是購物留白。</p></div>
+        <div class="timeline">
+          <article class="item"><div class="item-top"><div class="time">08:00 → 09:30</div><div class="place">何九茶室</div></div><div class="meta"><span class="chip food">早餐</span><span class="chip">RM 25–35 / 人</span></div><div class="note">咖椰牛油吐司＋半熟蛋＋海南咖啡。星期日建議預留排隊 30–60 分。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ho+Kow+Hainam+Kopitiam">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">09:35 → 11:20</div><div class="place">唐人街＋鬼仔巷＋REXKL＋Central Market</div></div><div class="meta"><span class="chip relax">散步</span><span class="chip shop">伴手禮</span></div><div class="note">可以吃豆腐花、麻糬、豆漿。Central Market 適合買 Batik、手工藝、特色小物。</div></article>
+          <article class="item"><div class="item-top"><div class="time">11:30 → 12:40</div><div class="place">麗豐啦啦米</div></div><div class="meta"><span class="chip food">MICHELIN 必比登</span><span class="chip">RM 20–40 / 人</span></div><div class="note">必點啦啦米粉，可升級大蝦；11:30 吃能避開一部分午餐尖峰。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Lai+Foong+Lala+Noodles">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">13:10 → 18:20</div><div class="place">Bukit Bintang｜Pavilion KL</div></div><div class="meta"><span class="chip shop">購物主戰場</span><span class="chip food">下午茶彈性</span></div><div class="note">Diptyque、Le Labo、Padini / Vincci 都在這裡。嘴饞可吃 Nanyang Cafe 菠蘿包＋南洋咖啡，或 Grandmama’s。若不想逛 5 小時，可抽 1.5–2 小時去獨立廣場＋國家清真寺。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Pavilion+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">18:20 → 21:00</div><div class="place">Lot 10 Hutong 十號胡同</div></div><div class="meta"><span class="chip food">晚餐</span><span class="chip shop">DON DON DONKI</span></div><div class="note">推薦金蓮記福建麵、Zhun Kee 瓦煲雞飯、Wong Wok 生蝦生麵。吃完可以繼續逛 DON DON DONKI。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Lot+10+Hutong+Kuala+Lumpur">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">21:10 → 21:30</div><div class="place">回飯店</div></div><div class="meta"><span class="chip relax">自由收尾</span></div><div class="note">想續攤：51F DEEPBLUE。想補貨：Quill City Mall 的 NSK Grocer 可另找時間去。</div></article>
+        </div>
+      </div>
+
+      <div class="day" id="d4">
+        <div class="day-head"><h3>DAY 4｜舒服回家</h3><p>最後一天故意留白：早餐、整理、機場，不賭交通。</p></div>
+        <div class="timeline">
+          <article class="item"><div class="item-top"><div class="time">08:00 → 09:00</div><div class="place">Nasi Lemak Wanjo</div></div><div class="meta"><span class="chip food">最後一頓馬來西亞早餐</span><span class="chip">RM 15–25 / 人</span></div><div class="note">Nasi Lemak＋Ayam Goreng / Rendang＋Sambal Sotong。</div><a class="maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nasi+Lemak+Wanjo">📍 開啟地圖</a></article>
+          <article class="item"><div class="item-top"><div class="time">09:15 → 10:30</div><div class="place">回飯店整理＋退房</div></div><div class="meta"><span class="chip relax">不要再塞景點</span></div><div class="note">洗漱、最後打包、確認護照與戰利品，10:30 準時出發。</div></article>
+          <article class="item"><div class="item-top"><div class="time">10:30 → 12:00</div><div class="place">前往 KLIA T1</div></div><div class="meta"><span class="chip">包車 / Grab XL</span><span class="chip">RM 75–95 / 車</span></div><div class="note">8/31 為馬來西亞國慶日，預留交通緩衝。約 12:00 抵達，距 15:30 起飛約 3.5 小時。</div></article>
+          <article class="item"><div class="item-top"><div class="time">15:30 → 20:25</div><div class="place">KLIA T1 → 桃園</div></div><div class="meta"><span class="chip">返台</span></div><div class="note">旅程結束。希望大家錢包還活著。</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="foods">
+      <div class="section-title"><h2>🍴 必吃雷達</h2><small>照行程順序</small></div>
+      <div class="cards">
+        <article class="food-card"><h3>Suria KLCC｜Oriental Kopi</h3><p>蛋撻、咖椰牛油吐司、南洋咖啡</p><div class="food-line"><b>8/28 下午茶</b><span>RM 15–30 / 人</span></div><a class="source" target="_blank" href="https://www.suriaklcc.com.my/">官方資訊 ↗</a></article>
+        <article class="food-card"><h3>雲頂｜Jom Makan</h3><p>椰漿飯、叻沙、沙嗲、Murtabak</p><div class="food-line"><b>快速午餐</b><span>RM 15–30 / 人</span></div><a class="source" target="_blank" href="https://www.rwgenting.com/">Resorts World Genting ↗</a></article>
+        <article class="food-card"><h3>雲頂｜Burger & Lobster</h3><p>Chilli Lobster、Lobster Roll</p><div class="food-line"><b>想吃好一點</b><span>RM 60–230+ / 人</span></div><a class="source" target="_blank" href="https://www.gentingskyworlds.com/">Genting SkyWorlds ↗</a></article>
+        <article class="food-card"><h3>阿羅街｜夜市小吃</h3><p>烤雞翅、沙嗲、炒粿條、椰子冰淇淋</p><div class="food-line"><b>8/29 晚餐</b><span>RM 30–60 / 人</span></div></article>
+        <article class="food-card"><h3>何九茶室</h3><p>咖椰牛油吐司、半熟蛋、海南咖啡</p><div class="food-line"><b>8/30 早餐</b><span>RM 25–35 / 人</span></div></article>
+        <article class="food-card"><h3>麗豐啦啦米</h3><p>啦啦米粉、大蝦啦啦米粉</p><div class="food-line"><b>8/30 午餐</b><span>RM 20–40 / 人</span></div><a class="source" target="_blank" href="https://guide.michelin.com/sg/en/kuala-lumpur-region/kuala-lumpur/restaurant/lai-fong-lala-noodles">MICHELIN Guide ↗</a></article>
+        <article class="food-card"><h3>Pavilion｜逛街中途</h3><p>Nanyang Cafe：菠蘿包＋南洋咖啡；或 Grandmama’s 馬來西亞家常菜</p><div class="food-line"><b>8/30 下午</b><span>RM 15–50 / 人</span></div></article>
+        <article class="food-card"><h3>Lot 10 Hutong</h3><p>金蓮記福建麵、Zhun Kee 瓦煲雞飯、Wong Wok 生蝦生麵</p><div class="food-line"><b>8/30 晚餐</b><span>RM 20–40 / 人</span></div><a class="source" target="_blank" href="https://lot10.com.my/">Lot 10 ↗</a></article>
+        <article class="food-card"><h3>Nasi Lemak Wanjo</h3><p>椰漿飯＋炸雞 / 仁當＋Sambal Sotong</p><div class="food-line"><b>8/31 早餐</b><span>RM 15–25 / 人</span></div><a class="source" target="_blank" href="https://nasilemakwanjo.net/">官方網站 ↗</a></article>
+      </div>
+    </section>
+
+    <section class="section" id="shopping">
+      <div class="section-title"><h2>🛍 購物任務</h2><small>不要第一天就扛爆</small></div>
+      <div class="overview-grid">
+        <div class="overview"><b>Suria KLCC</b><span>Royal Selangor、BONIA、精品／香水；第一天以逛為主。</span></div>
+        <div class="overview"><b>SkyAvenue</b><span>Genting SkyWorlds 限定紀念品；看到特價再買 Padini / Vincci。</span></div>
+        <div class="overview"><b>Pavilion KL</b><span>Diptyque、Le Labo、Padini、Vincci、BONIA。真正購物主場。</span></div>
+        <div class="overview"><b>Lot 10 / Central Market</b><span>Beryl's、DONKI；Batik、手工藝、特色小物集中收尾。</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="section-title"><h2>👾 團務工具</h2><small>勾選會自動記住</small></div>
+
+      <details open>
+        <summary>🎒 出發前 Checklist</summary>
+        <div class="detail-body">
+          <div class="check-row"><input type="checkbox" id="c1"><label for="c1">護照＋機票／訂位資料</label></div>
+          <div class="check-row"><input type="checkbox" id="c2"><label for="c2">馬幣現金＋信用卡</label></div>
+          <div class="check-row"><input type="checkbox" id="c3"><label for="c3">網路 eSIM / SIM</label></div>
+          <div class="check-row"><input type="checkbox" id="c4"><label for="c4">行動電源＋充電線</label></div>
+          <div class="check-row"><input type="checkbox" id="c5"><label for="c5">薄外套（雲頂偏涼）</label></div>
+          <div class="check-row"><input type="checkbox" id="c6"><label for="c6">雨具／摺疊傘</label></div>
+          <div class="check-row"><input type="checkbox" id="c7"><label for="c7">8/31 回程前確認所有戰利品可入境台灣</label></div>
+        </div>
+      </details>
+
+      <details>
+        <summary>🚕 交通原則</summary>
+        <div class="detail-body">
+          4 人旅行市區以 Grab 最省事；有行李時優先 Grab XL。雲頂日上下山保留較大的時間緩衝。8/31 國慶日不再安排布城，10:30 從飯店出發直奔 KLIA T1。
+        </div>
+      </details>
+
+      <details>
+        <summary>🍸 飯店附近續攤</summary>
+        <div class="detail-body">
+          最順的是 THE FACE / Platinum 51F 的 DEEPBLUE。第一天 Saloma Link 或第三天購物回來還有體力再去，不另外把酒吧寫死成必跑行程。
+        </div>
+      </details>
+
+      <details>
+        <summary>👥 團員</summary>
+        <div class="detail-body">
+          <div class="team">
+            <span class="person">賴亦沛｜老闆</span>
+            <span class="person">胡奕晴｜祕書</span>
+            <span class="person">王育誠｜董事</span>
+            <span class="person">黃中宇｜董事</span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      毛怪系視覺：藍綠毛感 × 紫色斑點 × 怪獸小角。<br>
+      行程內容依「雲頂賭徒團_N_行程補完版.xlsx」整理。
+    </footer>
+  </main>
+</div>
+
+<nav class="bottom-nav" aria-label="快速導覽">
+  <a href="#itinerary"><span>🗓</span>行程</a>
+  <a href="#foods"><span>🍴</span>美食</a>
+  <a href="#shopping"><span>🛍</span>購物</a>
+  <a href="#notes"><span>👾</span>團務</a>
+</nav>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+  import { getDatabase, ref, onValue, set, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.18.0/firebase-database.js";
+
+  // ===== ONE-TIME SETUP =====
+  // Paste your Firebase Web App config here. This config is intended to be present in web client code.
+  const firebaseConfig = {
+    apiKey: "AIzaSyDnwrOdbcVWldscL4r5gVXWqKPyKE5tn4c",
+    authDomain: "maca-8163d.firebaseapp.com",
+    databaseURL: "https://maca-8163d-default-rtdb.firebaseio.com",
+    projectId: "maca-8163d",
+    storageBucket: "maca-8163d.firebasestorage.app",
+    messagingSenderId: "197570737137",
+    appId: "1:197570737137:web:8c998ecd64ec2abdbd0a50",
+    measurementId: "G-TBLGMSP3LQ"
+  };
+  // ==========================
+
+  const itinerary = document.getElementById('itinerary');
+  const originalHTML = itinerary ? itinerary.innerHTML : '';
+  let editing = false;
+  let cloudReady = false;
+  let applyingRemote = false;
+  let saveTimer = null;
+  let tripRef = null;
+
+  function setStatus(text, mode=''){
+    const statusBox=document.getElementById('syncStatus');
+    const statusText=document.getElementById('syncText');
+    if(statusText) statusText.textContent=text;
+    if(statusBox){ statusBox.classList.remove('online','error'); if(mode) statusBox.classList.add(mode); }
+  }
+
+  function configLooksReady(){
+    return firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('PASTE_') &&
+           firebaseConfig.databaseURL && firebaseConfig.projectId && firebaseConfig.appId;
+  }
+
+  function applyEditable(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    document.querySelectorAll('#itinerary .time,#itinerary .place,#itinerary .note,#itinerary .chip').forEach(el => {
+      el.contentEditable = on ? 'true' : 'false';
+      el.spellcheck = false;
+    });
+    const b=document.getElementById('toggleEdit');
+    if(b) b.textContent = on ? '✅ 完成編輯' : '✏️ 編輯行程';
+  }
+
+  function cleanHTMLForCloud(){
+    const clone=itinerary.cloneNode(true);
+    clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+    clone.querySelectorAll('.new-item').forEach(el=>el.classList.remove('new-item'));
+    const sync=clone.querySelector('#syncStatus');
+    if(sync) sync.remove();
+    return clone.innerHTML;
+  }
+
+  async function syncNow(){
+    if(!cloudReady || !tripRef || applyingRemote) return;
+    clearTimeout(saveTimer);
+    setStatus('同步中…');
+    try{
+      await set(tripRef, { html: cleanHTMLForCloud(), updatedAt: serverTimestamp() });
+      setStatus('已同步 ✓','online');
+    }catch(err){
+      console.error(err);
+      setStatus('同步失敗，請檢查網路或 Firebase 權限','error');
+    }
+  }
+
+  function scheduleSync(){
+    if(!cloudReady) return;
+    clearTimeout(saveTimer);
+    setStatus('同步中…');
+    saveTimer=setTimeout(syncNow, 650);
+  }
+
+  function bindAutoSync(){
+    document.querySelectorAll('#itinerary .time,#itinerary .place,#itinerary .note,#itinerary .chip').forEach(el=>{
+      if(el.dataset.syncBound==='1') return;
+      el.dataset.syncBound='1';
+      el.addEventListener('input', scheduleSync);
+      el.addEventListener('blur', syncNow);
+    });
+  }
+
+  function bindEditor(){
+    const toggle=document.getElementById('toggleEdit');
+    const add=document.getElementById('addItem');
+    const save=document.getElementById('saveTrip');
+    const reset=document.getElementById('resetTrip');
+    if(!toggle) return;
+
+    toggle.onclick=()=>{ applyEditable(!editing); bindAutoSync(); if(!editing) syncNow(); };
+    if(add) add.onclick=()=>{
+      if(!editing) applyEditable(true);
+      const hash=(location.hash && /^#d[1-4]$/.test(location.hash)) ? location.hash : '#d1';
+      const day=document.querySelector(hash);
+      const timeline=day && day.querySelector('.timeline');
+      if(!timeline) return;
+      const article=document.createElement('article');
+      article.className='item new-item';
+      article.innerHTML='<div class="item-top"><div class="time">時間</div><div class="place">新行程</div></div><div class="meta"><span class="chip">標籤</span></div><div class="note">點這裡輸入備註。</div>';
+      timeline.appendChild(article);
+      applyEditable(true);
+      bindAutoSync();
+      scheduleSync();
+      article.scrollIntoView({behavior:'smooth',block:'center'});
+    };
+    if(save) save.onclick=syncNow;
+    if(reset) reset.onclick=async()=>{
+      if(!confirm('確定要把「所有人的共同版本」還原成這份網頁的原始行程嗎？')) return;
+      itinerary.innerHTML=originalHTML;
+      applyEditable(false);
+      bindEditor();
+      bindAutoSync();
+      await syncNow();
+      location.hash='#d1';
+    };
+    bindAutoSync();
+  }
+
+  bindEditor();
+
+  // Checklist remains per-device to avoid one person checking items for everyone.
+  function safeGet(key){ try { return localStorage.getItem(key); } catch(e){ return null; } }
+  function safeSet(key,val){ try { localStorage.setItem(key,val); return true; } catch(e){ return false; } }
+  document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+    const key='monster-trip-'+cb.id;
+    cb.checked=safeGet(key)==='1';
+    cb.addEventListener('change',()=>safeSet(key,cb.checked?'1':'0'));
+  });
+
+  if(!configLooksReady()){
+    setStatus('需先完成 Firebase 一次性設定','error');
+  }else{
+    try{
+      const app=initializeApp(firebaseConfig);
+      const db=getDatabase(app);
+      tripRef=ref(db,'sharedTrips/genting-2026');
+      cloudReady=true;
+      setStatus('正在連接共同旅程…');
+
+      onValue(tripRef, async snap=>{
+        if(!snap.exists()){
+          await syncNow();
+          return;
+        }
+        const data=snap.val();
+        if(!data.html) return;
+        const current=cleanHTMLForCloud();
+        if(data.html===current){ setStatus('已同步 ✓','online'); return; }
+        applyingRemote=true;
+        itinerary.innerHTML=data.html;
+        // Reinsert the shared sync status because cloud HTML deliberately excludes it.
+        const title=itinerary.querySelector('.section-title');
+        if(title){ title.insertAdjacentHTML('afterend','<div class="sync-status online" id="syncStatus"><span class="sync-dot"></span><span id="syncText">已同步 ✓</span><span class="cloud-note">多人同步</span></div>'); }
+        applyingRemote=false;
+        applyEditable(editing);
+        bindEditor();
+        setStatus('收到最新行程 ✓','online');
+      }, err=>{
+        console.error(err);
+        setStatus('無法讀取共同旅程，請檢查 Realtime Database 規則','error');
+      });
+    }catch(err){
+      console.error(err);
+      setStatus('Firebase 設定錯誤','error');
+    }
+  }
+</script>
+</body>
+</html>
